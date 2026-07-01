@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amara Logistics &amp; Trading — Chaîne logistique panafricaine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F33;
+    --navy-deep:#071523;
+    --teal:#12433C;
+    --rust:#D2531F;
+    --sand:#D9CBAE;
+    --paper:#F2EEE4;
+    --steel:#5B6B79;
+    --line:rgba(242,238,228,0.14);
+    --line-dark:rgba(11,31,51,0.12);
+    --font-display: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--navy);
+    font-family:var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--rust);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px; background:var(--rust);
+    display:inline-block;
+  }
+
+  h1,h2,h3{font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,31,51,0.96);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1180px; margin:0 auto;
+    color:var(--paper);
+  }
+  .brand{
+    font-family:var(--font-display);
+    font-size:18px; font-weight:600; letter-spacing:0.02em;
+    color:var(--paper);
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .brand .mark{color:var(--rust); font-family:var(--font-mono); font-size:13px;}
+  .navlinks{display:flex; gap:34px; align-items:center;}
+  .navlinks a{
+    font-size:13px; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--sand); font-family:var(--font-mono);
+    transition:color .2s ease;
+  }
+  .navlinks a:hover{color:var(--paper);}
+  .btn{
+    font-family:var(--font-mono);
+    font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:11px 20px;
+    border:1px solid var(--rust);
+    color:var(--rust);
+    display:inline-block;
+    transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{background:var(--rust); color:var(--paper);}
+  .btn.solid{background:var(--rust); color:var(--paper); border-color:var(--rust);}
+  .btn.solid:hover{background:#b8451a;}
+  .btn.on-light{border-color:var(--navy); color:var(--navy);}
+  .btn.on-light:hover{background:var(--navy); color:var(--paper);}
+  .navcta{display:none;}
+  @media(min-width:820px){.navcta{display:inline-block;}}
+
+  .burger{display:block; background:none; border:none; color:var(--paper); font-size:22px; cursor:pointer;}
+  @media(min-width:820px){.burger{display:none;} .navlinks{display:flex !important;}}
+  @media(max-width:819px){.navlinks{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--navy);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+    padding:76px 0 0;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, transparent 60%, var(--navy-deep) 100%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap:40px;
+    align-items:center;
+    position:relative; z-index:2;
+  }
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+
+  .manifest-tag{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--sand);
+    border:1px solid var(--line);
+    padding:9px 14px;
+    display:inline-flex; gap:16px;
+    letter-spacing:0.04em;
+    margin-bottom:26px;
+    opacity:0; animation:fadeUp .7s ease forwards;
+  }
+  .hero h1{
+    font-size:clamp(34px,5vw,58px);
+    line-height:1.04;
+    margin:14px 0 22px;
+    color:var(--paper);
+    opacity:0; animation:fadeUp .7s .1s ease forwards;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--rust);
+  }
+  .hero p.lead{
+    font-size:17px; color:var(--sand); max-width:480px;
+    margin-bottom:34px;
+    opacity:0; animation:fadeUp .7s .2s ease forwards;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px;
+    opacity:0; animation:fadeUp .7s .3s ease forwards;}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .manifest-tag,.hero h1,.hero p.lead,.hero-actions{animation:none; opacity:1;}
+  }
+
+  .stat-strip{
+    border-top:1px solid var(--line);
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+  }
+  .stat-strip div{
+    padding:22px 0 26px;
+    border-right:1px solid var(--line);
+  }
+  .stat-strip div:last-child{border-right:none;}
+  .stat-num{font-family:var(--font-display); font-size:30px; color:var(--paper);}
+  .stat-label{font-family:var(--font-mono); font-size:11px; color:var(--steel); text-transform:uppercase; letter-spacing:0.05em; margin-top:4px;}
+  @media(max-width:640px){.stat-strip{grid-template-columns:1fr; }
+    .stat-strip div{border-right:none; border-bottom:1px solid var(--line);} }
+
+  /* ---------- ROUTING DIAGRAM ---------- */
+  .routing-panel{
+    background:var(--navy-deep);
+    border:1px solid var(--line);
+    padding:22px;
+  }
+  .routing-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:var(--font-mono); font-size:11px; color:var(--steel);
+    text-transform:uppercase; letter-spacing:0.06em;
+    margin-bottom:8px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:10px;
+  }
+  .routing-head span:last-child{color:var(--sand);}
+  .route-line{
+    stroke-dasharray:5 5;
+    stroke:var(--rust);
+    opacity:0.9;
+    stroke-width:1.4;
+    animation:dashmove 22s linear infinite;
+  }
+  @keyframes dashmove{to{stroke-dashoffset:-400;}}
+  @media(prefers-reduced-motion:reduce){.route-line{animation:none;}}
+  .node-dot{fill:var(--paper);}
+  .node-hub{fill:var(--rust);}
+  .route-label{
+    font-family:var(--font-mono); font-size:9.5px; fill:var(--sand); letter-spacing:0.03em;
+  }
+  .route-code{
+    font-family:var(--font-mono); font-size:8.5px; fill:var(--steel);
+  }
+  .routing-list{
+    margin-top:14px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--steel);
+    display:grid; grid-template-columns:1fr 1fr; gap:6px 18px;
+  }
+  .routing-list li{display:flex; justify-content:space-between; border-bottom:1px dashed var(--line); padding-bottom:4px;}
+  .routing-list li b{color:var(--sand); font-weight:500;}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:640px; margin-bottom:52px;}
+  .section-head h2{font-size:clamp(26px,3.4vw,38px); margin-top:12px;}
+  .section-head p{color:var(--steel); margin-top:14px; font-size:16px;}
+
+  /* Services */
+  .services{background:var(--paper);}
+  .service-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+    background:var(--line-dark);
+    border:1px solid var(--line-dark);
+  }
+  @media(max-width:760px){.service-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--paper);
+    padding:36px 34px;
+    position:relative;
+    transition:background .25s ease;
+  }
+  .service-card:hover{background:#EAE3D2;}
+  .service-lot{
+    font-family:var(--font-mono); font-size:11px; color:var(--rust);
+    letter-spacing:0.08em; margin-bottom:16px; display:block;
+  }
+  .service-card h3{font-size:21px; margin-bottom:12px;}
+  .service-card p{color:var(--steel); font-size:14.5px;}
+
+  /* Expertise */
+  .expertise{background:var(--teal); color:var(--paper);}
+  .expertise .section-head p{color:var(--sand);}
+  .exp-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  @media(max-width:860px){.exp-grid{grid-template-columns:1fr;}}
+  .exp-grid p{color:var(--sand); font-size:15.5px; margin-bottom:16px;}
+  .tags{display:flex; flex-wrap:wrap; gap:9px; margin-top:22px;}
+  .tag{
+    font-family:var(--font-mono); font-size:11px;
+    border:1px solid rgba(242,238,228,0.3);
+    padding:6px 11px; color:var(--sand);
+    letter-spacing:0.03em;
+  }
+  .track-record{border-left:1px solid rgba(242,238,228,0.25); padding-left:30px;}
+  .track-item{margin-bottom:24px;}
+  .track-item .yr{font-family:var(--font-mono); font-size:11px; color:var(--rust); letter-spacing:0.06em;}
+  .track-item h4{font-family:var(--font-display); font-weight:500; font-size:17px; margin-top:6px; color:var(--paper);}
+  .track-item p{font-size:13.5px; color:var(--sand); margin-top:4px;}
+
+  /* Coverage */
+  .coverage{background:var(--navy); color:var(--paper);}
+  .coverage .section-head p{color:var(--sand);}
+  .region-grid{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:1px;
+    background:var(--line);
+  }
+  @media(max-width:900px){.region-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:500px){.region-grid{grid-template-columns:1fr;}}
+  .region-card{background:var(--navy-deep); padding:26px 22px; min-height:190px; display:flex; flex-direction:column; justify-content:space-between;}
+  .region-code{font-family:var(--font-mono); font-size:11px; color:var(--rust);}
+  .region-card h4{font-family:var(--font-display); font-size:17px; margin:14px 0 10px; font-weight:500;}
+  .region-card span{font-size:12.5px; color:var(--steel); font-family:var(--font-mono);}
+
+  /* Process */
+  .process{background:var(--paper);}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:28px;}
+  @media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr;}}
+  .step{border-top:2px solid var(--rust); padding-top:16px;}
+  .step .num{font-family:var(--font-mono); font-size:12px; color:var(--rust);}
+  .step h4{font-family:var(--font-display); font-size:18px; margin:10px 0 8px; font-weight:500;}
+  .step p{font-size:14px; color:var(--steel);}
+
+  /* Contact */
+  .contact{background:var(--navy-deep); color:var(--paper);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-info p{color:var(--sand); margin-bottom:22px; max-width:420px;}
+  .contact-line{
+    display:flex; justify-content:space-between; padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-family:var(--font-mono); font-size:13.5px;
+  }
+  .contact-line span:first-child{color:var(--steel); text-transform:uppercase; font-size:11px; letter-spacing:0.06em;}
+  .contact-line span:last-child{color:var(--paper);}
+
+  form{display:flex; flex-direction:column; gap:16px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field label{
+    font-family:var(--font-mono); font-size:11px; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--steel);
+  }
+  .field input, .field select, .field textarea{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--paper);
+    padding:12px 13px;
+    font-family:var(--font-body);
+    font-size:14.5px;
+    outline:none;
+    transition:border-color .2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--rust);}
+  .field textarea{resize:vertical; min-height:100px;}
+  .field select option{color:#000;}
+  .form-note{font-family:var(--font-mono); font-size:11.5px; color:var(--steel); margin-top:4px;}
+
+  /* Footer */
+  footer{background:var(--navy-deep); border-top:1px solid var(--line); padding:34px 0; color:var(--steel);}
+  .foot-grid{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+  .foot-grid .brand{color:var(--sand); font-size:14px;}
+  .foot-links{display:flex; gap:22px; font-family:var(--font-mono); font-size:11.5px;}
+  .foot-links a:hover{color:var(--sand);}
+
+  :focus-visible{outline:2px solid var(--rust); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">AMARA <span class="mark">/</span> LOGISTICS &amp; TRADING</div>
+    <nav class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#reseau">Réseau</a>
+      <a href="#process">Méthode</a>
+    </nav>
+    <a class="btn navcta" href="#contact">Demander un devis</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="manifest-tag">
+          <span>ORIGINE&nbsp;: SFAX, TN</span><span>DESTINATION&nbsp;: PANAFRICAINE</span><span>REF&nbsp;: ALT-2026</span>
+        </div>
+        <h1>18 ans de logistique <em>oil &amp; gas</em>,<br>au service de <em>toute l'Afrique</em>.</h1>
+        <p class="lead">Sourcing, transport, coordination de base et conseil HSE — une chaîne logistique pilotée depuis la Tunisie, construite sur des années d'opérations offshore et de terrain à travers le continent.</p>
+        <div class="hero-actions">
+          <a class="btn solid" href="#contact">Demander un devis</a>
+          <a class="btn" href="#services" style="border-color:var(--sand); color:var(--sand);">Voir les services</a>
+        </div>
+      </div>
+
+      <div class="routing-panel">
+        <div class="routing-head"><span>ROUTING NETWORK</span><span>HUB TN → 5 RÉGIONS</span></div>
+        <svg viewBox="0 0 420 300" width="100%" role="img" aria-label="Schéma des routes logistiques depuis la Tunisie vers les régions d'Afrique">
+          <line class="route-line" x1="210" y1="40" x2="70" y2="120"/>
+          <line class="route-line" x1="210" y1="40" x2="60" y2="220"/>
+          <line class="route-line" x1="210" y1="40" x2="200" y2="255"/>
+          <line class="route-line" x1="210" y1="40" x2="330" y2="200"/>
+          <line class="route-line" x1="210" y1="40" x2="350" y2="90"/>
+
+          <circle class="node-hub" cx="210" cy="40" r="6"/>
+          <text class="route-label" x="222" y="36">TUNISIE — HUB</text>
+
+          <circle class="node-dot" cx="70" cy="120" r="4"/>
+          <text class="route-label" x="10" y="112">AFRIQUE DE L'OUEST</text>
+          <text class="route-code" x="10" y="132">TN–DKR / TN–LOS</text>
+
+          <circle class="node-dot" cx="60" cy="220" r="4"/>
+          <text class="route-label" x="8" y="245">AFRIQUE CENTRALE</text>
+          <text class="route-code" x="8" y="262">TN–DLA / TN–LBV</text>
+
+          <circle class="node-dot" cx="200" cy="255" r="4"/>
+          <text class="route-label" x="150" y="280">AFRIQUE AUSTRALE</text>
+          <text class="route-code" x="160" y="296">TN–JNB / TN–WVB</text>
+
+          <circle class="node-dot" cx="330" cy="200" r="4"/>
+          <text class="route-label" x="300" y="222">AFRIQUE DE L'EST</text>
+          <text class="route-code" x="308" y="238">TN–MBA / TN–DAR</text>
+
+          <circle class="node-dot" cx="350" cy="90" r="4"/>
+          <text class="route-label" x="315" y="76">AFRIQUE DU NORD</text>
+          <text class="route-code" x="330" y="60">TN–ALG / TN–CAI</text>
+        </svg>
+        <ul class="routing-list">
+          <li><span>Mode</span><b>Mer · Air · Route</b></li>
+          <li><span>Statut</span><b>Réseau actif</b></li>
+          <li><span>Secteur</span><b>Oil &amp; Gas / Industrie</b></li>
+          <li><span>Coordination</span><b>Base &amp; Offshore</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stat-strip">
+      <div><div class="stat-num">18+</div><div class="stat-label">Années d'expérience terrain</div></div>
+      <div><div class="stat-num">03</div><div class="stat-label">Projets majeurs internationaux</div></div>
+      <div><div class="stat-num">20+</div><div class="stat-label">Certifications HSE &amp; logistique</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Nos services</div>
+      <h2>Quatre lots de compétences, une seule coordination.</h2>
+      <p>Chaque service s'appuie directement sur des années d'opérations de terrain — pas sur une promesse commerciale abstraite.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <span class="service-lot">LOT&nbsp;01 — SOURCING</span>
+        <h3>Sourcing &amp; approvisionnement technique</h3>
+        <p>Identification de fournisseurs, matériel industriel, pièces techniques et EPI, avec contrôle qualité avant expédition.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-lot">LOT&nbsp;02 — TRANSPORT</span>
+        <h3>Coordination logistique &amp; transport</h3>
+        <p>Transit multimodal (mer, air, route), dédouanement et suivi de bout en bout depuis la Tunisie vers vos sites en Afrique.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-lot">LOT&nbsp;03 — BASE &amp; CAMP</span>
+        <h3>Conseil base, camp &amp; entrepôt</h3>
+        <p>Implantation de bases logistiques, aménagement d'entrepôts, gestion de stock et mise en place de systèmes de suivi (WMS).</p>
+      </div>
+      <div class="service-card">
+        <span class="service-lot">LOT&nbsp;04 — HSE</span>
+        <h3>Consulting &amp; formation HSE</h3>
+        <p>Procédures de sécurité, gestion des matières dangereuses, audits et formations adaptées aux standards internationaux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="expertise" id="expertise">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--rust);">Expertise</div>
+      <h2>Une expérience forgée sur le terrain, pas dans un bureau.</h2>
+    </div>
+    <div class="exp-grid">
+      <div>
+        <p>Avant de fonder Amara Logistics &amp; Trading, 18 années passées à diriger des opérations logistiques, marines et de base pour des projets majeurs du secteur pétrolier et gazier — en Mauritanie, en Guinée Équatoriale et en Tunisie.</p>
+        <p>Cette expérience directe des contraintes offshore, des douanes, des ports et des chaînes d'approvisionnement critiques est aujourd'hui mise au service d'entreprises et d'entrepreneurs à travers tout le continent.</p>
+        <div class="tags">
+          <span class="tag">IMDG CODE</span>
+          <span class="tag">IATA</span>
+          <span class="tag">BOSIET</span>
+          <span class="tag">Lead Auditor OHSAS 18001</span>
+          <span class="tag">Rigging &amp; Slinging</span>
+          <span class="tag">Marchandises dangereuses</span>
+        </div>
+      </div>
+      <div class="track-record">
+        <div class="track-item">
+          <div class="yr">2021 — 2025</div>
+          <h4>BP GTA — Mauritanie</h4>
+          <p>Gestion de base logistique et matériel pour un projet gazier offshore majeur.</p>
+        </div>
+        <div class="track-item">
+          <div class="yr">2025 — Présent</div>
+          <h4>Trident Energy — Guinée Équatoriale</h4>
+          <p>Pilotage des opérations marines et logistiques, champs offshore Okume &amp; Ceiba.</p>
+        </div>
+        <div class="track-item">
+          <div class="yr">2017 — 2021</div>
+          <h4>Pipeline OMV Nawara — Tunisie</h4>
+          <p>Direction logistique multi-projets pour des opérations sismiques et de forage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="coverage" id="reseau">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Couverture</div>
+      <h2>Un hub tunisien, cinq régions couvertes.</h2>
+      <p>Amara Logistics &amp; Trading coordonne depuis la Tunisie vers l'ensemble du continent — pas uniquement un corridor.</p>
+    </div>
+    <div class="region-grid">
+      <div class="region-card">
+        <span class="region-code">RÉGION 01</span>
+        <h4>Afrique du Nord</h4>
+        <span>Algérie · Libye · Égypte</span>
+      </div>
+      <div class="region-card">
+        <span class="region-code">RÉGION 02</span>
+        <h4>Afrique de l'Ouest</h4>
+        <span>Mauritanie · Sénégal · Nigeria</span>
+      </div>
+      <div class="region-card">
+        <span class="region-code">RÉGION 03</span>
+        <h4>Afrique Centrale</h4>
+        <span>Guinée Équatoriale · Cameroun · Gabon</span>
+      </div>
+      <div class="region-card">
+        <span class="region-code">RÉGION 04</span>
+        <h4>Afrique de l'Est</h4>
+        <span>Kenya · Tanzanie · Djibouti</span>
+      </div>
+      <div class="region-card">
+        <span class="region-code">RÉGION 05</span>
+        <h4>Afrique Australe</h4>
+        <span>Afrique du Sud · Namibie · Mozambique</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Méthode</div>
+      <h2>Comment démarre une collaboration.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h4>Cadrage du besoin</h4>
+        <p>Un échange pour comprendre vos produits, volumes, destinations et contraintes réelles.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h4>Devis &amp; routing</h4>
+        <p>Proposition détaillée avec mode de transport, délais estimés et coûts, ligne par ligne.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h4>Exécution suivie</h4>
+        <p>Coordination active du transit, documentation et points d'étape jusqu'à destination.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h4>Livraison &amp; suivi</h4>
+        <p>Réception confirmée, rapport final et disponibilité pour les opérations récurrentes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow">Contact</div>
+        <h2 style="font-size:clamp(24px,3vw,32px); margin:14px 0 16px;">Décrivez votre besoin, on prépare le routing.</h2>
+        <p>Réponse sous 24 à 48h ouvrées. Précisez si possible l'origine, la destination et le type de marchandise.</p>
+        <div class="contact-line"><span>Responsable</span><span>Amin Amara</span></div>
+        <div class="contact-line"><span>Email</span><span>amara.amin.pro@gmail.com</span></div>
+        <div class="contact-line"><span>Téléphone</span><span>+216 22 405 766</span></div>
+        <div class="contact-line"><span>Base</span><span>Sfax, Tunisie</span></div>
+      </div>
+      <form action="mailto:amara.amin.pro@gmail.com" method="post" enctype="text/plain">
+        <div class="field">
+          <label for="name">Nom complet</label>
+          <input id="name" name="name" type="text" required placeholder="Votre nom">
+        </div>
+        <div class="field">
+          <label for="company">Entreprise</label>
+          <input id="company" name="company" type="text" placeholder="Nom de votre entreprise">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="vous@entreprise.com">
+        </div>
+        <div class="field">
+          <label for="region">Région concernée</label>
+          <select id="region" name="region">
+            <option>Afrique du Nord</option>
+            <option>Afrique de l'Ouest</option>
+            <option>Afrique Centrale</option>
+            <option>Afrique de l'Est</option>
+            <option>Afrique Australe</option>
+            <option>Autre / à préciser</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Détails du besoin</label>
+          <textarea id="message" name="message" placeholder="Type de marchandise, volumes, délais souhaités…"></textarea>
+        </div>
+        <button type="submit" class="btn solid" style="cursor:pointer; border:1px solid var(--rust);">Envoyer la demande</button>
+        <p class="form-note">Ouvre votre messagerie par défaut pour l'envoi.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="brand">Amara Logistics &amp; Trading — Sfax, Tunisie</div>
+    <div class="foot-links">
+      <a href="#services">Services</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#reseau">Réseau</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
